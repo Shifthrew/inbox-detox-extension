@@ -1,0 +1,10 @@
+# Private signing keys & Google OAuth secrets — NEVER commit!
+*.pem
+*.crx
+client_secret*.json
+credentials.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
