@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inbox Detox — Gmail Cleaner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Flat, breathable Apple-style Header (no outer box) -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="detoxTray" x1="4" y1="24" x2="28" y2="14" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF4081"/>
+                <stop offset="25%" stop-color="#FF523A"/>
+                <stop offset="52%" stop-color="#FBBC05"/>
+                <stop offset="78%" stop-color="#34C759"/>
+                <stop offset="100%" stop-color="#1A73E8"/>
+              </linearGradient>
+              <linearGradient id="detoxSpark" x1="9" y1="6" x2="22" y2="19" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFD60A"/>
+                <stop offset="100%" stop-color="#34D399"/>
+              </linearGradient>
+            </defs>
+            <path d="M6.5 16V21.2C6.5 23.3 8.2 25 10.3 25H21.7C23.8 25 25.5 23.3 25.5 21.2V16" stroke="url(#detoxTray)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.4 6.2C16.2 10.4 17.6 11.8 21.8 12.6C17.6 13.4 16.2 14.8 15.4 19C14.6 14.8 13.2 13.4 9 12.6C13.2 11.8 14.6 10.4 15.4 6.2Z" fill="url(#detoxSpark)"/>
+            <path d="M22.8 5.8C23.2 7.6 23.8 8.2 25.6 8.6C23.8 9 23.2 9.6 22.8 11.4C22.4 9.6 21.8 9 20 8.6C21.8 8.2 22.4 7.6 22.8 5.8Z" fill="#FF5C7A"/>
+            <circle cx="9" cy="9.2" r="1.35" fill="#42A5F5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1>Inbox Detox</h1>
+            <span id="modePill" class="mode-pill mode-demo">Demo</span>
+          </div>
+          <p id="accountSubtitle" class="account-sub">Try with sample inbox or connect Gmail</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" title="Switch theme (Auto / Light / Dark)" aria-label="Switch theme">
+          <span id="themeIcon">◐</span>
+        </button>
+        <button id="scanBtn" class="icon-btn" title="Rescan inbox" aria-label="Rescan inbox">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" title="Settings & VIP rules" aria-label="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Connect / Demo Banner (shown until connected to real Gmail) -->
+    <section id="connectBanner" class="connect-banner glass">
+      <div class="connect-copy">
+        <span class="badge-soft">Demo Mode</span>
+        <p id="connectText">Exploring a sample inbox. Connect Gmail anytime to audit your account.</p>
+      </div>
+      <div class="connect-actions">
+        <button id="connectGmailBtn" class="btn-primary btn-sm">Connect Gmail</button>
+      </div>
+    </section>
+
+    <!-- Progress Bar (visible during live scans) -->
+    <section id="scanProgress" class="scan-progress glass hidden" aria-live="polite">
+      <div class="scan-progress-top">
+        <span id="scanLabel">Scanning headers…</span>
+        <div class="scan-progress-right">
+          <span id="scanPct" class="tabular">0%</span>
+          <button id="cancelScanBtn" class="text-btn hidden" title="Stop scan and show emails scanned so far">Stop</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="scanBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Unified 3-Column Metrics Strip (1 clean surface, hairline dividers — no triple boxes) -->
+    <section class="metrics-strip glass" aria-label="Inbox summary">
+      <button class="metric-cell" data-quick-filter="review">
+        <span class="metric-label">Active</span>
+        <strong id="statSenders" class="metric-value tabular">0</strong>
+        <span id="statSendersSub" class="metric-sub">senders (90d)</span>
+      </button>
+      <button class="metric-cell" id="staleCardBtn">
+        <span class="metric-label">Dusty 90d+</span>
+        <strong id="statStale" class="metric-value tabular">0</strong>
+        <span class="metric-sub">unread backlog</span>
+      </button>
+      <button class="metric-cell" data-quick-filter="sus">
+        <span class="metric-label">Flagged</span>
+        <strong id="statSus" class="metric-value tabular">0</strong>
+        <span id="statSusSub" class="metric-sub">suspected</span>
+      </button>
+    </section>
+
+    <!-- Expandable 90d+ Backlog Drawer -->
+    <section id="staleDrawer" class="stale-drawer inset-panel hidden">
+      <div class="stale-header">
+        <span>Dusty 90d+ Unread Preview</span>
+        <button id="closeStaleBtn" class="text-btn">Hide</button>
+      </div>
+      <div id="staleList" class="stale-list"></div>
+    </section>
+
+    <!-- Clean iOS Segmented Control (no emojis) -->
+    <nav class="segmented segmented-4" role="tablist" aria-label="View mode">
+      <button class="seg-btn active" role="tab" aria-selected="true" data-tab="focus">Focus</button>
+      <button class="seg-btn" role="tab" aria-selected="false" data-tab="list">List</button>
+      <button class="seg-btn" role="tab" aria-selected="false" data-tab="groups">Groups</button>
+      <button class="seg-btn" role="tab" aria-selected="false" data-tab="safety">Safety</button>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="content-area">
+      <!-- TAB 1: FOCUS MODE -->
+      <section id="tabFocus" class="tab-panel active">
+        <div class="focus-meta">
+          <span id="focusCounter" class="tabular">1 of 10</span>
+          <div class="focus-meta-right">
+            <button id="focusPrevBtn" class="text-btn" title="Previous card (Left Arrow)">Back</button>
+            <button id="autoPickBtn" class="text-btn" title="Auto-select Unsub & Trash for 100% unread newsletters">Auto-pick unread</button>
+          </div>
+        </div>
+        <div class="mini-progress-track">
+          <div id="focusProgressBar" class="mini-progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div id="focusCardHost" class="focus-card-host"></div>
+
+        <div id="focusControls" class="focus-actions">
+          <button class="act-btn act-keep" data-focus-action="KEEP">
+            <span class="act-dot" style="background:var(--keep)"></span>
+            <span class="act-title">Keep</span>
+            <kbd>K</kbd>
+          </button>
+          <button class="act-btn act-trash" data-focus-action="UNSUBSCRIBE_TRASH">
+            <span class="act-dot" style="background:var(--trash)"></span>
+            <span class="act-title">Unsub &amp; Trash</span>
+            <kbd>T</kbd>
+          </button>
+          <button class="act-btn act-archive" data-focus-action="ARCHIVE_FILTER">
+            <span class="act-dot" style="background:var(--archive)"></span>
+            <span class="act-title">Archive</span>
+            <kbd>A</kbd>
+          </button>
+          <button class="act-btn act-spam" data-focus-action="REPORT_SPAM">
+            <span class="act-dot" style="background:var(--spam)"></span>
+            <span class="act-title">Report Spam</span>
+            <kbd>S</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: LIST MODE (iOS Inset Grouped List) -->
+      <section id="tabList" class="tab-panel hidden">
+        <div class="list-toolbar">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search sender, brand, or subject…" autocomplete="off" />
+          </div>
+          <div class="filter-chips" id="filterChips">
+            <button class="chip-btn active" data-filter="all">All</button>
+            <button class="chip-btn" data-filter="unnecessary">Unnecessary</button>
+            <button class="chip-btn" data-filter="subscribed">Subscribed</button>
+            <button class="chip-btn" data-filter="unread">Unread</button>
+            <button class="chip-btn" data-filter="review">Review</button>
+            <button class="chip-btn" data-filter="unread100">100% Unread</button>
+            <button class="chip-btn" data-filter="selected">Queued</button>
+            <button class="chip-btn" data-filter="sus">Flagged</button>
+            <button class="chip-btn" data-filter="vip">VIP</button>
+          </div>
+          <div id="listBulkBar" class="bulk-bar hidden">
+            <span id="listBulkText" class="tabular">0 emails</span>
+            <div class="bulk-bar-actions">
+              <button id="trashUnnecessaryBtn" class="text-btn text-btn-danger hidden">Trash all unnecessary</button>
+              <button id="markAllShownReadBtn" class="text-btn hidden">Mark all shown read</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="senderList" class="sender-list inset-panel"></div>
+      </section>
+
+      <!-- TAB 3: UNIFIED GROUPS & REGROUPING -->
+      <section id="tabGroups" class="tab-panel hidden">
+        <div class="groups-header">
+          <div class="section-heading">Label Groups</div>
+          <div class="groups-opts">
+            <label class="inline-check">
+              <input id="groupCreateFiltersToggle" type="checkbox" checked />
+              <span>Auto-filter future</span>
+            </label>
+            <label class="inline-check">
+              <input id="groupArchiveToggle" type="checkbox" />
+              <span>Skip Inbox</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="groupList" class="group-list inset-panel"></div>
+      </section>
+
+      <!-- TAB 4: QUICK SAFETY STANDARDS (2x2 Logo Tiles + In-Extension Views) -->
+      <section id="tabSafety" class="tab-panel hidden">
+        <!-- Main Safety Home: 2x2 App-Tile Grid -->
+        <div id="safetyHome">
+          <div class="section-heading" style="margin-bottom:10px;">Quick Safety Standards</div>
+          <div class="safety-tile-grid">
+            <button class="safety-tile glass" id="openSubManagerBtn">
+              <div class="tile-logo tile-logo-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                  <path d="m3 7 9 6 9-6"/>
+                </svg>
+              </div>
+              <div class="tile-copy">
+                <strong>Manage Subscriptions</strong>
+                <span id="tileSubCount" class="tabular">In-app unsubscribe</span>
+              </div>
+            </button>
+
+            <button class="safety-tile glass" data-open-url="https://myaccount.google.com/connections">
+              <div class="tile-logo tile-logo-purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.8"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.8"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.8"/>
+                  <path d="M17.5 14v7M14 17.5h7"/>
+                </svg>
+              </div>
+              <div class="tile-copy">
+                <strong>Audit Connected Apps</strong>
+                <span>Linked apps ↗</span>
+              </div>
+            </button>
+
+            <button class="safety-tile glass" data-open-url="https://myaccount.google.com/security-checkup">
+              <div class="tile-logo tile-logo-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div class="tile-copy">
+                <strong>Google Security Checkup</strong>
+                <span>Account protection ↗</span>
+              </div>
+            </button>
+
+            <button class="safety-tile glass" data-open-url="https://haveibeenpwned.com/">
+              <div class="tile-logo tile-logo-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m21 21-4.35-4.35"/>
+                  <path d="M11 8v3"/>
+                  <circle cx="11" cy="14" r="0.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="tile-copy">
+                <strong>Have I Been Pwned</strong>
+                <span>Breach lookup ↗</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- In-Extension Sub-View: Manage Subscriptions -->
+        <div id="safetySubView" class="safety-subview hidden">
+          <div class="subview-nav">
+            <button class="text-btn" data-safety-back>← Quick Safety Standards</button>
+            <div class="bulk-bar-actions">
+              <button id="refreshSubsBtn" class="text-btn">Sync</button>
+              <button class="text-btn" data-open-url="https://mail.google.com/mail/#sub">Gmail #sub ↗</button>
+            </div>
+          </div>
+          <div class="subview-header-row">
+            <div>
+              <div class="subview-title">Manage Subscriptions</div>
+              <span id="subViewMeta" class="subview-count tabular">0 active</span>
+            </div>
+            <button id="trashUnsubbedBtn" class="mini-act-btn mini-act-unsub hidden">Trash Unsubscribed</button>
+          </div>
+          <div id="subProgress" class="scan-progress glass hidden" aria-live="polite">
+            <div class="scan-progress-top">
+              <span id="subProgressLabel">Syncing subscriptions…</span>
+              <span id="subProgressPct" class="tabular">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="subProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="subManagerList" class="inset-panel"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dynamic Island Floating Action Dock -->
+    <div id="actionDock" class="action-dock hidden" aria-live="polite">
+      <div class="dock-inner">
+        <div class="dock-info">
+          <strong id="dockTitle" class="tabular">0 senders queued</strong>
+          <span id="dockSub" class="tabular">0 emails · 30-day Trash safety</span>
+        </div>
+        <button id="previewBtn" class="btn-dock">Preview →</button>
+      </div>
+    </div>
+
+    <!-- Status / Undo Toast -->
+    <div id="undoToast" class="undo-toast hidden" role="status">
+      <span id="undoText">Done</span>
+      <button id="undoBtn" class="btn-undo">Undo</button>
+    </div>
+  </div>
+
+  <!-- SLIDE-UP SHEET: DRY-RUN PREVIEW & APPLY -->
+  <div id="previewModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet glass-strong">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="previewTitle">Dry-Run Preview</h2>
+          <p class="sheet-sub">Nothing is permanently deleted — 30-day Gmail Trash + Undo.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="previewModal" aria-label="Close">✕</button>
+      </div>
+
+      <div id="modalProgress" class="scan-progress glass hidden" aria-live="polite">
+        <div class="scan-progress-top">
+          <span id="modalProgressLabel">Preparing preview…</span>
+          <span id="modalProgressPct" class="tabular">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="modalProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="previewSummary" class="preview-summary"></div>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Auto-create Gmail Filters</strong>
+          <span>Future emails from cleaned senders skip Inbox automatically</span>
+        </div>
+        <input id="createFiltersToggle" type="checkbox" checked />
+      </label>
+
+      <div id="previewList" class="preview-list"></div>
+
+      <div class="sheet-footer">
+        <button class="btn-secondary" data-close-modal="previewModal">Cancel</button>
+        <button id="applyCleanupBtn" class="btn-primary">Clean My Inbox</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-UP SHEET: POST-CLEANUP RESULTS -->
+  <div id="resultModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="sheet glass-strong">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="resultTitle">Inbox Detox Complete</h2>
+          <p id="resultSub" class="sheet-sub">All changes are reversible with Undo.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="resultModal" aria-label="Close">✕</button>
+      </div>
+
+      <div id="resultBody" class="result-body"></div>
+
+      <div class="sheet-footer">
+        <button id="resultUndoBtn" class="btn-secondary">Undo Run</button>
+        <button class="btn-primary" data-close-modal="resultModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-UP SHEET: SETTINGS & VIP SHIELD -->
+  <div id="settingsModal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet glass-strong">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="settingsTitle">Settings &amp; VIP Shield</h2>
+          <p class="sheet-sub">Protect important senders automatically.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="settingsModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label">Connection</div>
+        <div class="settings-card inset-panel">
+          <div id="oauthStatusText" class="oauth-status"></div>
+          <div class="settings-btn-row">
+            <button id="switchDemoBtn" class="btn-secondary btn-sm">Demo Mode</button>
+            <button id="settingsConnectBtn" class="btn-primary btn-sm">Sign in with Google</button>
+            <button id="signOutBtn" class="btn-danger-soft btn-sm hidden">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label">Scan Window</div>
+        <div class="pill-group" id="daysGroup">
+          <button class="chip-btn" data-days="30">30 days</button>
+          <button class="chip-btn active" data-days="90">90 days</button>
+          <button class="chip-btn" data-days="180">180 days</button>
+          <button class="chip-btn" data-days="365">1 year</button>
+          <button class="chip-btn" data-days="0">Full Scan</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label">Protected VIP Categories</div>
+        <div class="inset-panel">
+          <label class="toggle-row">
+            <div><strong>People you replied to + Starred</strong><span>Human 1:1 threads &amp; starred emails</span></div>
+            <input type="checkbox" id="vipReplied" checked />
+          </label>
+          <label class="toggle-row">
+            <div><strong>Banking, Finance &amp; Receipts</strong><span>Banks, e-wallets, invoices, order receipts</span></div>
+            <input type="checkbox" id="vipFinance" checked />
+          </label>
+          <label class="toggle-row">
+            <div><strong>Security, 2FA &amp; Government</strong><span>Login alerts, OTPs, password resets, .gov</span></div>
+            <input type="checkbox" id="vipSecurity" checked />
+          </label>
+          <label class="toggle-row">
+            <div><strong>School (.edu), Work &amp; Jobs</strong><span>Universities, recruiters, applications</span></div>
+            <input type="checkbox" id="vipSchool" checked />
+          </label>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button id="saveSettingsBtn" class="btn-primary full-width">Save &amp; Rescan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Floating Pill Dropdown Menu -->
+  <div id="dropdownMenu" class="dropdown-menu glass-strong hidden" role="menu"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
