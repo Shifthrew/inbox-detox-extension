@@ -11,7 +11,7 @@ A clean, Apple-inspired Chrome Side Panel extension (Manifest V3) for auditing a
 ---
 
 ## Install (Friends Invited to Test List — 1 Minute)
-1. Download **`inbox-detox-extension-v1.0.0.zip`** from the latest [GitHub Release](../../releases/latest).
+1. Download **`Source code (zip)`** from the latest [GitHub Release](../../releases/latest).
 2. Unzip it into a permanent folder (for example `Documents\inbox-detox-extension`).
 3. Open Chrome and go to `chrome://extensions`.
 4. Turn **Developer mode** ON (top-right).
